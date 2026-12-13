@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4L3C10 — Mods, PSP & Utilitários</title>
+  <style>
+    :root {
+      --bg: #070913;
+      --card: rgba(16, 21, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f5ff;
+      --muted: #9aa4c7;
+      --accent: #f5b942;
+      --accent-2: #6c8cff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fundo estrelado minimalista */
+    .stars,
+    .stars::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow:
+        120px 80px #fff, 340px 190px rgba(255,255,255,0.7), 580px 60px #fff,
+        820px 230px rgba(255,255,255,0.6), 1050px 110px #fff, 1290px 280px rgba(255,255,255,0.7),
+        210px 420px rgba(255,255,255,0.6), 470px 510px #fff, 730px 390px rgba(255,255,255,0.5),
+        980px 470px #fff, 1180px 540px rgba(255,255,255,0.7), 90px 680px rgba(255,255,255,0.5),
+        410px 740px rgba(255,255,255,0.7), 690px 660px #fff, 940px 760px rgba(255,255,255,0.6),
+        1220px 710px #fff, 1420px 160px rgba(255,255,255,0.6), 1520px 430px #fff;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .stars::after {
+      width: 1px;
+      height: 1px;
+      box-shadow:
+        60px 140px rgba(255,255,255,0.5), 260px 95px rgba(255,255,255,0.4), 510px 270px rgba(255,255,255,0.6),
+        770px 130px rgba(255,255,255,0.4), 910px 330px rgba(255,255,255,0.6), 1120px 210px rgba(255,255,255,0.4),
+        1360px 90px rgba(255,255,255,0.5), 160px 560px rgba(255,255,255,0.4), 540px 620px rgba(255,255,255,0.5),
+        840px 590px rgba(255,255,255,0.4), 1090px 650px rgba(255,255,255,0.6), 1310px 490px rgba(255,255,255,0.4);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .zero-crown {
+      position: relative;
+      display: inline-block;
+      color: var(--accent);
+    }
+
+    .zero-crown svg {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 16px;
+      fill: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(108, 140, 255, 0.16);
+      color: #b4c5ff;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: #c7d0f0;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #090c16;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand" aria-label="4L3C10">
+        <span>4L3C1</span>
+        <span class="zero-crown">
+          <svg viewBox="0 0 24 16" aria-hidden="true">
+            <path d="M2 14L0 3l6.5 5L12 1l5.5 7L24 3l-2 11H2z" />
+          </svg>
+          0
+        </span>
+      </div>
+      <p class="subtitle">Catálogo minimalista de mods, jogos PSP e utilitários testados</p>
+    </header>
+
+    <nav class="filters" aria-label="Categorias">
+      <button class="filter-btn active" data-filter="all">Tudo</button>
+      <button class="filter-btn" data-filter="mod">Mods</button>
+      <button class="filter-btn" data-filter="psp">PSP</button>
+      <button class="filter-btn" data-filter="util">Utilitários</button>
+    </nav>
+
+    <main class="grid" id="catalog">
+      <article class="card" data-category="psp">
+        <div>
+          <span class="tag">PSP • ISO</span>
+          <h2>Futebol PSP — Ligas &amp; Copas</h2>
+          <p>Projeto em preparação com ligas principais, copas e modo carreira para emulador PSP.</p>
+        </div>
+        <div class="meta">Plataforma: PPSSPP • Estado: Em desenvolvimento</div>
+        <a class="btn" href="#em-breve">Em breve</a>
+      </article>
+
+      <article class="card" data-category="mod">
+        <div>
+          <span class="tag">Android • Mod</span>
+          <h2>Mod Texturas — Pacote Completo</h2>
+          <p>Inclui informações claras de compatibilidade, tamanho e pacote completo para evitar falhas.</p>
+        </div>
+        <div class="meta">Arquitetura: armeabi-v7a / arm64-v8a • Requer: Pacote completo</div>
+        <a class="btn" href="#em-breve">Detalhes do pacote</a>
+      </article>
+
+      <article class="card" data-category="util">
+        <div>
+          <span class="tag">Utilitário</span>
+          <h2>ZArchiver (Gestor de Ficheiros)</h2>
+          <p>Essencial para extrair arquivos compactados e organizar pastas OBB e Data no Android.</p>
+        </div>
+        <div class="meta">Uso: Extração e gestão de ficheiros</div>
+        <a class="btn" href="#em-breve">Adicionar link</a>
+      </article>
+    </main>
+
+    <footer>
+      4L3C10 — Curadoria e projetos próprios • Pronto para publicar no GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
